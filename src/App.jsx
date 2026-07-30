@@ -10,30 +10,33 @@ function App() {
   // function changeTypeHandler(type) {
   //   setFormType(type);
   // }
-  function usernameHandler(userName) {
-    setUsername(userName);
-  }
-  function passwordHandler(pass) {
-    setPassword(pass);
-  }
-  function emailHandler(newEmail) {
-    setEmail(newEmail);
+  // function usernameHandler(userName) {
+  //   setUsername(userName);
+  // }
+  // function passwordHandler(pass) {
+  //   setPassword(pass);
+  // }
+  // function emailHandler(newEmail) {
+  //   setEmail(newEmail);
+  // }
+  function loginHandler(event) {
+    event.preventDefault();
   }
 
   return (
     <div className="login-page">
       <div className="form">
         {formType === "login" ? (
-          <form className="login-form ">
+          <form className="login-form " onSubmit={loginHandler}>
             <input
               value={username}
-              onChange={(event) => usernameHandler(event.target.value)}
+              onChange={(event) => setUsername(event.target.value)}
               type="text"
               placeholder="username"
             />
             <input
               value={password}
-              onChange={(event) => passwordHandler(event.target.value)}
+              onChange={(event) => setPassword(event.target.value)}
               type="password"
               placeholder="password"
             />
@@ -49,19 +52,19 @@ function App() {
           <form className="register-form">
             <input
               value={username}
-              onChange={(event) => usernameHandler(event.target.value)}
+              onChange={(event) => setUsername(event.target.value)}
               type="text"
               placeholder="name"
             />
             <input
               value={password}
-              onChange={(event) => passwordHandler(event.target.value)}
+              onChange={(event) => setPassword(event.target.value)}
               type="password"
               placeholder="password"
             />
             <input
               value={email}
-              onChange={(event) => emailHandler(event.target.value)}
+              onChange={(event) => setEmail(event.target.value)}
               type="text"
               placeholder="email address"
             />
